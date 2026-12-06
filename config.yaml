@@ -1,0 +1,102 @@
+# ============================================================
+#  Job Radar settings - edit this file, no code changes needed
+# ============================================================
+
+# Don't send old posts the very first time it runs (recommended)
+silent_first_run: true
+
+# Safety limit so a broken source can't spam you
+max_messages_per_run: 15
+
+keywords:
+  # A post is sent if it contains ANY of these (Arabic letter forms are
+  # normalized, so "تدريب تعاوني" also matches "التدريب التعاوني")
+  include:
+    - تدريب تعاوني
+    - تدريب منتهي بالتوظيف
+    - حديثي التخرج
+    - حديثي تخرج
+    - برنامج تطوير الخريجين
+    - معسكر
+    - بوتكامب
+    - منحة
+    - فرصة وظيفية
+    - وظائف تقنية
+    - co-op
+    - coop
+    - internship
+    - graduate program
+    - graduate development
+    - fresh graduate
+    - entry level
+    - bootcamp
+    - trainee
+    - junior
+  # ...but NOT if it contains any of these
+  exclude:
+    - خبرة 5 سنوات
+    - خبرة لا تقل عن 5
+    - senior
+    - 5+ years
+    - انتهى التسجيل
+    - closed
+
+sources:
+  # ---------------------------------------------------------
+  # 1) Google News search feeds - free, work out of the box
+  # ---------------------------------------------------------
+  - name: News - تدريب تعاوني
+    type: rss
+    url: https://news.google.com/rss/search?q=تدريب+تعاوني+when:3d&hl=ar&gl=SA&ceid=SA:ar
+
+  - name: News - حديثي التخرج
+    type: rss
+    url: https://news.google.com/rss/search?q=برنامج+حديثي+التخرج+when:3d&hl=ar&gl=SA&ceid=SA:ar
+
+  - name: News - طويق
+    type: rss
+    url: https://news.google.com/rss/search?q=أكاديمية+طويق+معسكر+when:3d&hl=ar&gl=SA&ceid=SA:ar
+
+  - name: News - Graduate programs KSA
+    type: rss
+    url: https://news.google.com/rss/search?q=%22graduate+development+program%22+Saudi+when:7d&hl=en&gl=SA&ceid=SA:en
+
+  # ---------------------------------------------------------
+  # 2) X (Twitter) accounts - need an RSS link per account
+  #    Make one at https://rss.app (paste the X profile URL),
+  #    or use your own RSSHub instance: <rsshub>/twitter/user/<handle>
+  #    Then paste the feed URL below and set enabled: true
+  # ---------------------------------------------------------
+  - name: X - Tuwaiq Academy
+    type: rss
+    url: https://rss.app/feeds/PASTE_YOUR_FEED_ID.xml
+    filter: true
+    enabled: false
+
+  - name: X - account 2
+    type: rss
+    url: https://rss.app/feeds/PASTE_YOUR_FEED_ID.xml
+    enabled: false
+
+  # ---------------------------------------------------------
+  # 3) Web pages - scans links on the page for your keywords
+  #    selector: optional CSS selector for the job/program cards
+  #    filter: false  -> send EVERY new link (for pages that only list jobs)
+  #    Test each one with:  python radar.py --dry-run
+  # ---------------------------------------------------------
+  - name: GulfHire - Saudi Arabia
+    type: page
+    url: https://gulfhire.com/jobs/in/saudi-arabia
+    selector: a[href*="/jobs/"]
+    enabled: true
+
+  - name: GulfHire - Riyadh
+    type: page
+    url: https://gulfhire.com/jobs/in/riyadh
+    selector: a[href*="/jobs/"]
+    enabled: true
+
+  - name: Tuwaiq Academy site
+    type: page
+    url: https://tuwaiq.edu.sa/
+    enabled: true
