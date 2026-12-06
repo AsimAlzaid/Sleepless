@@ -100,3 +100,14 @@ sources:
     type: page
     url: https://tuwaiq.edu.sa/
     enabled: true
+
+  - name: وظيفتك علينا
+    type: page
+    url: https://www.wdeftksa.com/sa/jobs
+    selector: a[href*="/sa/jobs/"]
+    enabled: true
+
+  - name: فطن
+    type: page
+    url: https://ftn.sa/opportunities
+    enabled: true
